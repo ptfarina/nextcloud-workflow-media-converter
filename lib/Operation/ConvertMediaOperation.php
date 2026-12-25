@@ -67,18 +67,20 @@ class ConvertMediaOperation implements ISpecificOperation {
 				return;
 			}
 
-			$node = $this->rootFolder->getById($event->getObjectId());
+			$node = $this->rootFolder->getById((int)$event->getObjectId());
 			if ($node === null) {
 				return;
 			}
 
 			$node = $node[0];
 		} elseif ($event instanceof \OCP\EventDispatcher\GenericEvent) {
-			if ($event->getSubject() instanceof \OC\Files\Node\File) {
+			if ($event->getSubject() instanceof \OCP\Files\File) {
 				$node = $event->getSubject();
 			} else {
 				return;
 			}
+		} else {
+			return;
 		}
 
 		$path = $node->getPath();

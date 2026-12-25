@@ -9,8 +9,7 @@ class ProcessFactory {
 		return new Process($command, null, null, null, null);
 	}
 
-	public function parseFlags(string $flags): array
-	{
+	public function parseFlags(string $flags): array {
 		$arguments = [];
 		$length = strlen($flags);
 		$argument = '';

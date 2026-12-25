@@ -56,11 +56,13 @@ export default {
 	mixins: [filepicker],
 
 	props: {
-		value: {
+		modelValue: {
 			default: null,
 			type: String,
 		},
 	},
+
+	emits: ['update:model-value', 'input'],
 
 	data: () => ({
 		formats,
@@ -71,16 +73,15 @@ export default {
 		config: {
 			get() {
 				try {
-					return JSON.parse(this.value || JSON.stringify(defaultState))
+					return JSON.parse(this.modelValue || JSON.stringify(defaultState))
 				} catch {
 					return defaultState
 				}
 			},
 			set(mutation) {
-				this.$emit(
-					'input',
-					JSON.stringify({ ...(this.config || {}), ...mutation }),
-				)
+				const nextValue = JSON.stringify({ ...(this.config || {}), ...mutation })
+				this.$emit('update:model-value', nextValue)
+				this.$emit('input', nextValue)
 			},
 		},
 
@@ -124,9 +125,13 @@ export default {
 	},
 
 	async mounted() {
-		const { data } = await axios.get(generateControllerUrl('admin-settings'))
+		try {
+			const { data } = await axios.get(generateControllerUrl('admin-settings'))
 
-		this.threads = data.threadLimit
+			this.threads = data.threadLimit
+		} catch (error) {
+			console.error(error)
+		}
 	},
 }
 </script>

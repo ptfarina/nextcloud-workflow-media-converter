@@ -14,4 +14,10 @@ webpackConfig.entry = {
 	operator: { import: path.join(__dirname, 'src', 'operator.js'), filename: 'workflow_media_converter-operator.js' },
 }
 
+// Vue 3: @nextcloud/vue v9 and Nextcloud 35 core ship Vue 3; use the host's Vue
+// instead of bundling a second copy (two Vue instances break reactivity/components).
+webpackConfig.externals = {
+	vue: 'Vue',
+}
+
 module.exports = webpackConfig

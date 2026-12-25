@@ -1,4 +1,7 @@
 {
+    "require": {
+        "php": ">=8.3"
+    },
     "scripts": {
 		"cs:check": "php-cs-fixer fix --dry-run --diff",
 		"cs:fix": "php-cs-fixer fix",
@@ -14,6 +17,6 @@
         "nextcloud/coding-standard": "^1.5.0",
         "phpunit/phpunit": "^13.1.13",
         "mockery/mockery": "^1.6.12",
-        "nextcloud/ocp": "^33.0.4"
+        "nextcloud/ocp": "^35.0"
     }
 }

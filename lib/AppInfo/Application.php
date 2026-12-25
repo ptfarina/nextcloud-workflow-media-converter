@@ -7,6 +7,7 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\WorkflowEngine\Events\RegisterChecksEvent;
 use OCP\WorkflowEngine\Events\RegisterOperationsEvent;
 
 class Application extends App implements IBootstrap {
@@ -19,6 +20,10 @@ class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		$context->registerEventListener(
 			RegisterOperationsEvent::class,
+			RegisterFlowOperationsListener::class
+		);
+		$context->registerEventListener(
+			RegisterChecksEvent::class,
 			RegisterFlowOperationsListener::class
 		);
 	}

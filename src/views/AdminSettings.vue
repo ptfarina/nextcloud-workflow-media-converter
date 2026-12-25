@@ -37,7 +37,7 @@
 import debounce from 'debounce'
 import { showError } from '@nextcloud/dialogs'
 import { generateImageUrl, generateControllerUrl } from '../utils.js'
-import NcCheckboxRadioSwitch from '@nextcloud/vue/dist/Components/NcCheckboxRadioSwitch.js'
+import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import axios from '@nextcloud/axios'
 import { loadState } from '@nextcloud/initial-state'
 

@@ -1,6 +1,5 @@
-import Vue from 'vue'
 import { generateFilePath } from '@nextcloud/router'
-import './bootstrap.js'
+import { mountVue } from './bootstrap.js'
 import { APP_ID } from './utils.js'
 import AdminSettings from './views/AdminSettings.vue'
 
@@ -9,9 +8,6 @@ import AdminSettings from './views/AdminSettings.vue'
 __webpack_public_path__ = generateFilePath(APP_ID, '', 'js/');
 
 // eslint-disable-next-line
-__webpack_nonce__ = btoa(OC.requestToken)
+__webpack_nonce__ = btoa(OC.requestToken ?? document.head.dataset.requesttoken ?? '')
 
-new Vue({ // eslint-disable-line no-new
-	el: '#workflow_media_converter-adminSettings',
-	render: h => h(AdminSettings),
-})
+mountVue(AdminSettings, '#workflow_media_converter-adminSettings')

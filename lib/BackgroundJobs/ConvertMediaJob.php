@@ -6,11 +6,11 @@ use OCA\WorkflowMediaConverter\Exceptions\MediaConversionLockedException;
 use OCA\WorkflowMediaConverter\Factory\ProcessFactory;
 use OCA\WorkflowMediaConverter\Factory\ViewFactory;
 use OCA\WorkflowMediaConverter\Service\ConfigService;
+use OCP\App\IAppManager;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\IJobList;
 use OCP\BackgroundJob\QueuedJob;
 use OCP\Files\IRootFolder;
-use OCP\App\IAppManager;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Process\Exception\ProcessFailedException;
 
@@ -118,7 +118,11 @@ class ConvertMediaJob extends QueuedJob {
 		$this->sourceFolderView = $this->viewFactory->create($this->sourceFolder);
 		$this->sourceFilename = basename($this->path);
 		$this->sourceExtension = pathinfo($this->sourceFilename, PATHINFO_EXTENSION);
-		$this->tempSourcePath = $this->sourceFolderView->toTmpFile($this->sourceFilename);
+		$tempSourcePath = $this->sourceFolderView->toTmpFile($this->sourceFilename);
+		if ($tempSourcePath === false) {
+			throw new \RuntimeException('Could not copy source file to temporary storage: ' . $this->path);
+		}
+		$this->tempSourcePath = $tempSourcePath;
 		$this->tempSourceFilename = basename($this->tempSourcePath);
 		$this->tempOutputPath = str_replace(".{$this->sourceExtension}", "_out_.{$this->outputExtension}", $this->tempSourcePath);
 		$this->tempOutputFilename = basename($this->tempOutputPath);
@@ -166,7 +170,7 @@ class ConvertMediaJob extends QueuedJob {
 		return $this;
 	}
 
-	public function convertMedia() {		
+	public function convertMedia() {
 		$process = $this->processFactory->create(
 			command: $this->getConversionCommand(flagsBeforeInput: false)
 		);
@@ -188,8 +192,7 @@ class ConvertMediaJob extends QueuedJob {
 		return $this;
 	}
 
-	private function getFfmpegCommand()
-	{
+	private function getFfmpegCommand() {
 		$appPath = $this->appManager->getAppPath('workflow_media_converter');
 
 		return [
@@ -266,6 +269,8 @@ class ConvertMediaJob extends QueuedJob {
 		}
 
 		$newFileName = $this->writeFileSafe($this->outputFolder, $this->tempOutputPath, $this->outputFileName);
+
+		@unlink($this->tempOutputPath);
 
 		if ($this->postConversionTimestampRule === 'preserveSource') {
 			$view = new \OC\Files\View('');

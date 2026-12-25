@@ -3,34 +3,31 @@
 namespace OCA\WorkflowMediaConverter\Listener;
 
 use OCA\WorkflowMediaConverter\AppInfo\Application;
+use OCA\WorkflowMediaConverter\Check\PathName;
 use OCA\WorkflowMediaConverter\Operation\ConvertMediaOperation;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\Util;
+use OCP\WorkflowEngine\Events\RegisterChecksEvent;
 use OCP\WorkflowEngine\Events\RegisterOperationsEvent;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 class RegisterFlowOperationsListener implements IEventListener {
-	private ContainerInterface $container;
-
-	public function __construct(ContainerInterface $container, LoggerInterface $logger) {
-		$this->container = $container;
-		$this->logger = $logger;
+	public function __construct(
+		private ContainerInterface $container,
+		private LoggerInterface $logger,
+	) {
 	}
 
 	public function handle(Event $event): void {
-		if (!($event instanceof RegisterOperationsEvent)) {
-			return;
+		if ($event instanceof RegisterOperationsEvent) {
+			$event->registerOperation($this->container->get(ConvertMediaOperation::class));
+			$this->logger->info('Registering workflow operations for ' . Application::APP_ID);
+			Util::addScript(Application::APP_ID, Application::APP_ID . '-operator');
+		} elseif ($event instanceof RegisterChecksEvent) {
+			$event->registerCheck($this->container->get(PathName::class));
+			$this->logger->info('Registering workflow checks for ' . Application::APP_ID);
 		}
-
-		$event->registerOperation($this->container->get(ConvertMediaOperation::class));
-
-		$this->logger->info('Registering workflow operations for ' . Application::APP_ID);
-		$this->container
-			->get(\OCA\WorkflowEngine\Manager::class)
-			->registerCheck($this->container->get(\OCA\WorkflowMediaConverter\Check\PathName::class));
-
-		Util::addScript(Application::APP_ID, Application::APP_ID . '-operator');
 	}
 }
