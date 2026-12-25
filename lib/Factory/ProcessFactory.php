@@ -6,7 +6,9 @@ use Symfony\Component\Process\Process;
 
 class ProcessFactory {
 	public function create(array $command) {
-		return new Process($command, null, null, null, null);
+		// proc_open fails when the inherited cwd is not readable by www-data
+		// (e.g. cron invoked from a home dir); /tmp is always accessible.
+		return new Process($command, sys_get_temp_dir(), null, null, null);
 	}
 
 	public function parseFlags(string $flags): array {
