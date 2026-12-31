@@ -36,19 +36,19 @@
 		"@nextcloud/babel-config": "^1.2.0",
 		"@nextcloud/browserslist-config": "^3.1.2",
 		"@nextcloud/stylelint-config": "^3.2.2",
-		"@nextcloud/webpack-vue-config": "^6.3.0",
+		"@nextcloud/webpack-vue-config": "^7.1.0",
 		"babel-loader": "^10.0.0",
 		"css-loader": "^7.1.2",
 		"eslint-webpack-plugin": "^5.0.2",
 		"node-polyfill-webpack-plugin": "^4.0.0",
 		"sass": "^1.89.2",
-		"sass-loader": "^16.0.5",
+		"sass-loader": "^17.2.0",
 		"style-loader": "^4.0.0",
 		"stylelint": "^17.15.0",
 		"stylelint-webpack-plugin": "^5.0.1",
 		"vue": "^3.5.43",
 		"vue-loader": "^17.4.2",
 		"webpack": "^5.99.9",
-		"webpack-dev-server": "^5.2.2"
+		"webpack-dev-server": "^6.5.0"
 	}
 }
