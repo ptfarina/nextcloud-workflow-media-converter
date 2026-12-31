@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up server non MySQL
-        uses: SMillerDev/nextcloud-actions/setup-nextcloud@main
+        uses: SMillerDev/nextcloud-actions/setup-nextcloud@816a1867de517983774e1467ff90af4c6b437e66 # 2026.12.28.1
         with:
           cron: false
           version: ${{ matrix.nextcloud }}
@@ -47,7 +47,7 @@ jobs:
         run: make release
 
       - name: Configure server with app
-        uses: SMillerDev/nextcloud-actions/setup-nextcloud-app@main
+        uses: SMillerDev/nextcloud-actions/setup-nextcloud-app@816a1867de517983774e1467ff90af4c6b437e66 # 2026.12.28.1
         with:
           app: ${{ env.APP_NAME }}
           check-code: false
